@@ -3,67 +3,276 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>پیش‌آموز</title>
-<meta name="claude:search" content="نمونهٔ نمایشی سامانهٔ آموزشی پیش‌آموز با دسته‌بندی و فیلتر دوره‌ها، ورود با موبایل برای دانشجو و مدرس، تکمیل پرونده و مدارک، تأیید مدیر و تعیین درصد سهم بنیاد.">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;900&display=swap" rel="stylesheet">
+<title>پیش‌آموز | سامانهٔ ملی آموزش مهارت</title>
+<meta name="claude:search" content="نمونهٔ نمایشی سامانهٔ آموزشی پیش‌آموز با دسته‌بندی و فیلتر دوره‌ها، ورود با موبایل، تکمیل پرونده و مدارک و تأیید مدیر.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f5fb;--card:#fff;--ink:#171a3d;--mut:#5d6185;--line:#e1e3f0;--brand:#3138a0;--on:#fff;--gold:#e9b44c;--teal:#0f8b8d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d0f22;--card:#171a35;--ink:#eceefe;--mut:#a3a7cc;--line:#2b2f55;--brand:#9aa2ff;--on:#10123a;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0d0f22;--card:#171a35;--ink:#eceefe;--mut:#a3a7cc;--line:#2b2f55;--brand:#9aa2ff;--on:#10123a;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.9 Vazirmatn,Tahoma,sans-serif}
-a{color:inherit;text-decoration:none}.w{max-width:1100px;margin:auto;padding:0 18px}
-.top{background:#141750;color:#cfd2ff;font-size:12px;padding:4px 0;border-bottom:3px solid var(--gold)}
-header .w{display:flex;gap:16px;align-items:center;padding-block:12px}.logo{font-weight:900;font-size:24px;color:var(--brand)}#auth{margin-inline-start:auto}
-.tiles button{text-align:start;background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:18px;padding:14px}.tiles i{font-size:32px;font-style:normal}.tiles b,.tiles small{display:block}.tiles small{color:var(--mut);font-weight:400}
-.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-.btn,button{font:inherit;font-weight:600;background:var(--brand);color:var(--on);border:0;border-radius:12px;padding:8px 18px;cursor:pointer}
-.alt{background:transparent;color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
-.hero{background:#1d216b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='%23e9b44c' stroke-opacity='.22'%3E%3Cpath d='M20 20h40v40H20zM40 12l28 28-28 28-28-28zM0 40h12M68 40h12M40 0v12M40 68v12'/%3E%3C/svg%3E");color:#fff;text-align:center;padding:56px 18px;border-radius:28px}
-.hero input{max-width:460px;background:#fff;color:#171a3d;border:0}
-h1{font-size:clamp(28px,6vw,48px);font-weight:900;margin:0;line-height:1.6}h2{margin:32px 0 12px}h3{margin:0 0 6px;font-size:17px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
-.cats{display:flex;gap:10px;overflow-x:auto;padding:4px 0}.cats button{white-space:nowrap;background:var(--card);color:var(--ink);border:1px solid var(--line)}.cats button.on{background:var(--brand);color:var(--on)}
-.box,.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}.box{padding:20px;margin-bottom:12px}
-.cv{background:var(--c);color:#fff;padding:14px 18px;min-height:130px;display:flex;justify-content:space-between;align-items:end}.cv i{font-size:48px;font-style:normal}
-.pad{padding:14px 18px}.mut{color:var(--mut)}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-input,select{font:inherit;width:100%;padding:10px 12px;margin:5px 0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
-label{display:block;font-weight:600;font-size:13px}.auth{max-width:420px;margin:24px auto}
-:focus-visible{outline:3px solid var(--gold)}
-#msg{position:fixed;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--gold);color:#2b1c00;padding:10px 16px;border-radius:12px;max-width:460px;margin:auto}#msg:empty{display:none}
-footer{background:#141750;color:#cfd2ff;margin-top:40px;padding:24px 0;font-size:13px}
-.dash{display:grid;gap:14px;grid-template-columns:230px 1fr;margin-top:16px;align-items:start}@media(max-width:700px){.dash{grid-template-columns:1fr}}
-aside{text-align:center}aside button{display:block;width:100%;margin-top:6px;text-align:start}.side{background:transparent;color:var(--ink)}
-.av{width:72px;height:72px;margin:auto;border-radius:50%;background:var(--brand);color:var(--on);display:grid;place-items:center;font-size:30px;font-weight:900}
-.stats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:12px}.stat{margin:0;border-top:4px solid var(--gold)}.stat b{display:block;font-size:24px}progress{width:100%;accent-color:var(--brand)}
-.cv{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--c),#171a4d)}.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}.cv span,.cv i{position:relative}
-.card,.tiles button{transition:transform .2s,box-shadow .2s}.card:hover,.tiles button:hover{transform:translateY(-3px);box-shadow:0 12px 28px #1d216b26}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:9}
-.av{overflow:hidden;cursor:pointer}.av img{width:100%;height:100%;object-fit:cover}.mini{width:26px;height:26px;border-radius:50%;vertical-align:middle;object-fit:cover}
-.drop{border:2px dashed var(--line);border-radius:14px;padding:12px;margin:6px 0}.drop img{max-width:100%;max-height:120px;border-radius:8px}details{border-bottom:1px solid var(--line);padding:8px 0}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{
+  --bg:#f4f5fb;--bg2:#eef0fa;--card:#fff;--ink:#171a3d;--mut:#5d6185;--line:#e1e3f0;
+  --brand:#3138a0;--brand2:#5b64e0;--on:#fff;--gold:#e9b44c;--teal:#0f8b8d;
+  --shadow:0 4px 16px rgba(23,26,61,.06);--shadow2:0 12px 32px rgba(23,26,61,.12);
+  --r:16px;--r2:22px;color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#0d0f22;--bg2:#0a0c1c;--card:#171a35;--ink:#eceefe;--mut:#a3a7cc;--line:#2b2f55;
+  --brand:#9aa2ff;--brand2:#7a82ff;--on:#10123a;--shadow:0 4px 16px rgba(0,0,0,.4);--shadow2:0 12px 32px rgba(0,0,0,.5);
+  color-scheme:dark;
+}}
+:root[data-theme=dark]{--bg:#0d0f22;--bg2:#0a0c1c;--card:#171a35;--ink:#eceefe;--mut:#a3a7cc;--line:#2b2f55;--brand:#9aa2ff;--brand2:#7a82ff;--on:#10123a;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.9 Vazirmatn,Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.w{max-width:1180px;margin:auto;padding:0 18px}
+.top{background:linear-gradient(90deg,#141750,#1d216b,#141750);color:#cfd2ff;font-size:12px;padding:5px 0;border-bottom:2px solid var(--gold);text-align:center}
+
+/* HEADER */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:100;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .w{display:flex;gap:14px;align-items:center;padding-block:12px}
+.logo{font-weight:900;font-size:22px;color:var(--brand);display:flex;align-items:center;gap:8px;letter-spacing:-.5px}
+.logo::before{content:"🎓";font-size:24px}
+nav{display:flex;gap:4px;align-items:center;margin-inline-start:12px}
+nav > a,nav > button{font:inherit;font-weight:600;font-size:14px;background:transparent;color:var(--ink);border:0;border-radius:10px;padding:8px 14px;cursor:pointer;position:relative;transition:.2s;white-space:nowrap}
+nav > a:hover,nav > button:hover{background:var(--bg2);color:var(--brand)}
+nav > a.on{color:var(--brand);background:var(--bg2)}
+.dropdown{position:relative}
+.dropdown-menu{position:absolute;top:calc(100% + 6px);inset-inline-start:0;min-width:240px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow2);padding:8px;display:none;max-height:70vh;overflow-y:auto;z-index:200}
+.dropdown.open .dropdown-menu{display:block;animation:dropIn .18s ease-out}
+@keyframes dropIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.dropdown-menu a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;font-size:14px;transition:.15s}
+.dropdown-menu a:hover{background:var(--bg2)}
+.dropdown-menu a i{font-size:20px;font-style:normal;width:28px;text-align:center}
+.dropdown-menu a .cnt{margin-inline-start:auto;font-size:11px;color:var(--mut);background:var(--bg2);padding:2px 8px;border-radius:20px}
+#auth{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+.burger{display:none;background:transparent;color:var(--ink);border:0;font-size:22px;cursor:pointer;padding:6px 10px;border-radius:10px}
+.burger:hover{background:var(--bg2)}
+@media(max-width:820px){
+  nav{position:fixed;top:calc(env(safe-area-inset-top,0px) + 58px);inset-inline:0;background:var(--card);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:10px;gap:2px;display:none;max-height:calc(100vh - 80px);overflow-y:auto;box-shadow:var(--shadow2);margin:0}
+  nav.open{display:flex}
+  nav > a,nav > button{text-align:start;padding:12px 14px;font-size:15px}
+  .dropdown{display:none}
+  .burger{display:block}
+  .logo::before{font-size:20px}
+}
+
+/* BUTTONS */
+.btn,button{font:inherit;font-weight:600;background:var(--brand);color:var(--on);border:0;border-radius:12px;padding:9px 18px;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn:hover,button:hover{background:var(--brand2);transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn:active,button:active{transform:translateY(0)}
+.alt{background:transparent;color:var(--brand);box-shadow:inset 0 0 0 1.5px var(--brand)}
+.alt:hover{background:var(--brand);color:var(--on);box-shadow:none}
+.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.ghost:hover{background:var(--bg2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn-sm{padding:6px 12px;font-size:13px;border-radius:10px}
+
+/* HERO */
+.hero{position:relative;background:linear-gradient(135deg,#1d216b 0%,#3138a0 55%,#4a55c8 100%);color:#fff;text-align:center;padding:72px 18px 80px;border-radius:32px;overflow:hidden;margin-top:8px}
+.hero::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='%23e9b44c' stroke-opacity='.18'%3E%3Cpath d='M20 20h40v40H20zM40 12l28 28-28 28-28-28zM0 40h12M68 40h12M40 0v12M40 68v12'/%3E%3C/svg%3E");pointer-events:none}
+.hero::after{content:"";position:absolute;bottom:-100px;inset-inline-start:50%;transform:translateX(-50%);width:600px;height:300px;background:radial-gradient(circle,rgba(233,180,76,.35),transparent 70%);pointer-events:none}
+.hero > *{position:relative;z-index:1}
+.hero h1{font-size:clamp(30px,6vw,56px);font-weight:900;margin:0 0 12px;line-height:1.3;letter-spacing:-1px;text-shadow:0 4px 20px rgba(0,0,0,.15)}
+.hero p{font-size:clamp(15px,2vw,18px);opacity:.92;margin:0 0 28px;max-width:640px;margin-inline:auto}
+.search-bar{display:flex;max-width:520px;margin:0 auto;background:#fff;border-radius:16px;padding:6px;box-shadow:0 12px 40px rgba(0,0,0,.2)}
+.search-bar input{flex:1;border:0;background:transparent;color:#171a3d;padding:12px 16px;font-size:15px;margin:0}
+.search-bar input::placeholder{color:#8a8fb5}
+.search-bar button{background:var(--brand);color:#fff;padding:12px 24px;border-radius:12px}
+@media(max-width:480px){.search-bar button{padding:10px 16px;font-size:14px}}
+
+/* SECTION HEAD */
+.sec-head{display:flex;justify-content:space-between;align-items:center;margin:40px 0 16px;gap:12px;flex-wrap:wrap}
+.sec-head h2{margin:0;font-size:clamp(20px,3vw,26px);font-weight:900;letter-spacing:-.5px;display:flex;align-items:center;gap:10px}
+.sec-head h2::before{content:"";width:6px;height:24px;background:linear-gradient(180deg,var(--gold),var(--brand));border-radius:4px}
+.sec-head a{font-size:14px;font-weight:600;color:var(--brand)}
+
+/* STATS */
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin:20px 0 0}
+.stat{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:18px 20px;position:relative;overflow:hidden;transition:.2s}
+.stat::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--gold),var(--brand))}
+.stat b{display:block;font-size:28px;font-weight:900;color:var(--brand);line-height:1.2}
+.stat span{font-size:13px;color:var(--mut)}
+
+/* CATEGORY TILES */
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.tiles button{text-align:center;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--r2);padding:18px 12px;position:relative;overflow:hidden;cursor:pointer;transition:.25s;display:flex;flex-direction:column;align-items:center;gap:6px}
+.tiles button::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--c)}
+.tiles button:hover{border-color:var(--c);transform:translateY(-4px);box-shadow:var(--shadow2)}
+.tiles button:hover::before{height:100%;opacity:.12}
+.tiles i{font-size:40px;font-style:normal;line-height:1;position:relative;z-index:1}
+.tiles b{display:block;font-size:15px;font-weight:700;position:relative;z-index:1;line-height:1.4}
+
+/* CARD & GRID */
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;transition:.25s;display:flex;flex-direction:column;position:relative;animation:fadeUp .4s ease-out both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow2);border-color:color-mix(in srgb,var(--brand) 30%,var(--line))}
+.card .badge{position:absolute;top:14px;inset-inline-end:14px;background:var(--gold);color:#2b1c00;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;z-index:2;box-shadow:0 4px 12px rgba(233,180,76,.4)}
+.card .badge.new{background:#e74c3c;color:#fff;box-shadow:0 4px 12px rgba(231,76,60,.4)}
+.cv{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--c) 0%,#171a4d 100%);color:#fff;padding:16px 20px;min-height:150px;display:flex;justify-content:space-between;align-items:end}
+.cv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.35))}
+.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6;transition:.4s}
+.card:hover .cv img{transform:scale(1.05);opacity:.7}
+.cv span,.cv i{position:relative;z-index:1}
+.cv span{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;opacity:.9}
+.cv i{font-size:52px;font-style:normal;filter:drop-shadow(0 4px 12px rgba(0,0,0,.3))}
+.pad{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pad h3{margin:0;font-size:16px;font-weight:700;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .meta{font-size:13px;color:var(--mut);line-height:1.8}
+.card .meta .dot{display:inline-block;margin:0 4px;opacity:.5}
+.card .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--line)}
+.card .price{font-size:17px;font-weight:900;color:var(--brand)}
+.card .price small{font-size:11px;font-weight:400;color:var(--mut)}
+
+/* CAT CHIPS */
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:thin}
+.cats::-webkit-scrollbar{height:6px}
+.cats::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.cats button{white-space:nowrap;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:8px 16px;font-size:13px;border-radius:20px;transition:.2s}
+.cats button:hover{border-color:var(--brand)}
+.cats button.on{background:var(--brand);color:var(--on);border-color:var(--brand);box-shadow:0 4px 12px color-mix(in srgb,var(--brand) 30%,transparent)}
+
+/* BOX */
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:22px;margin-bottom:14px;box-shadow:var(--shadow)}
+.box h3{margin:0 0 12px;font-size:17px;font-weight:700}
+.mut{color:var(--mut)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.empty{text-align:center;padding:40px 20px;color:var(--mut)}
+.empty::before{content:"📭";display:block;font-size:48px;margin-bottom:12px;opacity:.5}
+
+/* FORM */
+input,select,textarea{font:inherit;width:100%;padding:11px 14px;margin:5px 0;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);transition:.15s}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);background:var(--card);outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 12%,transparent)}
+label{display:block;font-weight:600;font-size:13px;margin-top:8px;color:var(--mut)}
+.auth{max-width:420px;margin:40px auto}
+.auth h2{margin-top:0}
+
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* TOAST */
+#msg{position:fixed;inset-inline:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;max-width:460px;margin:auto;box-shadow:var(--shadow2);font-weight:600;z-index:999;animation:slideUp .3s ease-out}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+#msg:empty{display:none}
+
+/* FOOTER */
+footer{background:linear-gradient(180deg,#141750 0%,#0a0c35 100%);color:#cfd2ff;margin-top:60px;padding:40px 0 24px;font-size:14px}
+footer .w{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+footer h4{margin:0 0 12px;color:#fff;font-size:16px}
+footer a{display:block;padding:4px 0;opacity:.85;transition:.2s}
+footer a:hover{opacity:1;color:var(--gold)}
+.foot-bottom{margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);text-align:center;font-size:12px;opacity:.7}
+
+/* DASHBOARD */
+.dash{display:grid;gap:16px;grid-template-columns:250px 1fr;margin-top:20px;align-items:start}
+@media(max-width:800px){
+  .dash{grid-template-columns:1fr}
+  aside{position:static!important}
+  aside .av{margin-top:0}
+}
+aside{text-align:center;position:sticky;top:88px}
+aside > .box{overflow:visible}
+aside button{display:block;width:100%;margin-top:6px;text-align:start;justify-content:flex-start}
+.side{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.side:hover{background:var(--bg2);color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.av{width:84px;height:84px;margin:6px auto;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2));color:var(--on);display:grid;place-items:center;font-size:32px;font-weight:900;overflow:hidden;cursor:pointer;box-shadow:0 8px 24px color-mix(in srgb,var(--brand) 35%,transparent);transition:.2s}
+.av:hover{transform:scale(1.05)}
+.av img{width:100%;height:100%;object-fit:cover}
+.mini{width:26px;height:26px;border-radius:50%;vertical-align:middle;object-fit:cover}
+.panel-section{min-width:0}
+.panel-section .stats{margin-top:0}
+.dash .stats{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+
+/* PROGRESS */
+progress{width:100%;height:10px;accent-color:var(--brand);border-radius:10px;overflow:hidden;border:0;background:var(--bg2)}
+progress::-webkit-progress-bar{background:var(--bg2);border-radius:10px}
+progress::-webkit-progress-value{background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:10px}
+
+/* DETAILS */
+details{border-bottom:1px solid var(--line);padding:12px 0}
+details summary{cursor:pointer;font-weight:600;list-style:none;display:flex;align-items:center;gap:8px}
+details summary::before{content:"▸";transition:.2s;display:inline-block;color:var(--brand)}
+details[open] summary::before{transform:rotate(90deg)}
+details summary::-webkit-details-marker{display:none}
+
+/* DROP */
+.drop{border:2px dashed var(--line);border-radius:14px;padding:14px;margin:6px 0;text-align:center;cursor:pointer;transition:.2s;background:var(--bg)}
+.drop:hover{border-color:var(--brand);background:var(--card)}
+.drop img{max-width:100%;max-height:120px;border-radius:10px;margin-top:8px}
+
+/* CTA BANNER */
+.cta{background:linear-gradient(135deg,var(--brand) 0%,var(--brand2) 100%);color:#fff;border-radius:var(--r2);padding:40px 28px;text-align:center;margin:40px 0 20px;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' fill='none' stroke='%23fff' stroke-opacity='.1'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/svg%3E")}
+.cta h2{margin:0 0 8px;color:#fff;position:relative;font-size:clamp(20px,3vw,28px)}
+.cta p{margin:0 0 20px;opacity:.92;position:relative}
+.cta .btn{background:#fff;color:var(--brand);position:relative}
+.cta .btn:hover{background:var(--gold);color:#2b1c00}
+
+/* SCROLL TOP */
+#top{position:fixed;inset-inline-end:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;background:var(--brand);color:var(--on);border:0;font-size:20px;display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow2);opacity:0;pointer-events:none;transition:.3s;z-index:90}
+#top.show{opacity:1;pointer-events:auto}
+#top:hover{background:var(--brand2);transform:translateY(-2px)}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="top"><div class="w">بنیاد پیشگیری از آسیب‌های اجتماعی کشور، نسخهٔ نمایشی</div></div>
-<header><div class="w"><a class="logo" href="#home">پیش‌آموز</a><a href="#home">خانه</a><a href="#courses">دوره‌ها</a><span id="auth"></span></div></header>
+<div class="top"><div class="w">بنیاد پیشگیری از آسیب‌های اجتماعی کشور — نسخهٔ نمایشی</div></div>
+<header>
+  <div class="w">
+    <button class="burger" id="burger" aria-label="منو">☰</button>
+    <a class="logo" href="#home">پیش‌آموز</a>
+    <nav id="nav">
+      <a href="#home" data-nav="home">🏠 خانه</a>
+      <a href="#courses" data-nav="courses">📚 دوره‌ها</a>
+      <div class="dropdown" id="catDrop">
+        <button data-a="toggleCat">🗂️ دسته‌بندی‌ها ▾</button>
+        <div class="dropdown-menu" id="catMenu"></div>
+      </div>
+    </nav>
+    <span id="auth"></span>
+  </div>
+</header>
 <main class="w" id="app"></main>
 <p id="msg" role="status"></p>
-<footer><div class="w">پیش‌آموز، سامانهٔ ملی آموزش مهارت<br>نمایشی است: مدرک واقعی بارگذاری نکنید؛ فقط نام فایل در همین مرورگر ثبت می‌شود و پرداخت آزمایشی است.<br><a href="#admin"><u>پنل مدیر</u></a></div></footer>
+<button id="top" aria-label="برگشت به بالا">↑</button>
+<footer>
+  <div class="w">
+    <div>
+      <h4>🎓 پیش‌آموز</h4>
+      <p style="opacity:.8;line-height:1.9">سامانهٔ ملی آموزش مهارت — نمایشی است: مدرک واقعی بارگذاری نکنید؛ فقط نام فایل در همین مرورگر ثبت می‌شود و پرداخت آزمایشی است.</p>
+    </div>
+    <div>
+      <h4>لینک‌های سریع</h4>
+      <a href="#home">خانه</a>
+      <a href="#courses">همهٔ دوره‌ها</a>
+      <a href="#login">ورود / ثبت‌نام</a>
+    </div>
+    <div>
+      <h4>مدیریت</h4>
+      <a href="#admin">پنل مدیر</a>
+      <a href="#panel">پنل کاربری</a>
+    </div>
+    <div>
+      <h4>ارتباط</h4>
+      <a href="#">☎ ۰۲۱-۱۲۳۴۵۶۷۸</a>
+      <a href="#">✉ info@pišamuz.ir</a>
+      <a href="#">📍 تهران، ایران</a>
+    </div>
+  </div>
+  <div class="foot-bottom">© ۱۴۰۳ پیش‌آموز — تمامی حقوق محفوظ است</div>
+</footer>
 <script>
 const CATS={'آسیب‌های اجتماعی':['🛡️','#3138a0'],'خانواده':['🏡','#0f8b8d'],'روان‌شناسی':['🧠','#7a3e9d'],'فناوری':['💻','#1769aa'],'کسب‌وکار':['📈','#a85d12'],'هنر':['🎨','#b03a5b'],'سلامت':['🩺','#2e7d4f'],'مربیگری':['🎓','#8a6a10'],'مهارت‌های زندگی':['🌱','#3c7d22'],'کودک و نوجوان':['🧒','#c0562b'],'زبان‌های خارجی':['🌍','#22688a'],'فنی و حرفه‌ای':['🛠️','#5b6472'],'ورزش':['⚽','#1f7a63']};
 const DESC=['اعتیاد، خشونت و آسیب‌ها','زوجین و فرزندپروری','سلامت روان و مشاوره','رایانه و سواد رسانه‌ای','شغل، فروش و مدیریت','هنرهای دستی و تجسمی','تغذیه و بهداشت','تربیت مربی و مدرس','ارتباط و تصمیم‌گیری','رشد و آموزش فرزندان','انگلیسی، عربی و دیگر زبان‌ها','مهارت‌های اشتغال','آمادگی و نشاط'];
-const tiles=()=>`<div class="tiles">${Object.entries(CATS).map(([k,[ic,col]],n)=>{const x=db.courses.filter(c=>c.ok&&c.cat==k).length;return `<button style="--c:${col}" data-a="go" data-i="${k}"><i aria-hidden="true">${ic}</i><b>${k}</b><small>${DESC[n]}</small><small>${x?fa(x)+' دوره':'به‌زودی'}</small></button>`}).join('')}</div>`;
 const DOCS={student:['کارت ملی (رو)','کارت ملی (پشت)','صفحهٔ اول شناسنامه','عکس پرسنلی','سایر مدارک'],teacher:['کارت ملی (رو)','کارت ملی (پشت)','صفحهٔ اول شناسنامه','عکس پرسنلی','مدرک تحصیلی','رزومه','سوابق آموزشی','مجوزها','سایر مدارک']};
 const F={student:['نام و نام خانوادگی','کد ملی','تاریخ تولد','استان و شهر'],teacher:['نام و نام خانوادگی یا مؤسسه','کد ملی یا شناسهٔ ملی','تاریخ تولد یا تأسیس','استان و شهر','نشانی','رشته و تخصص','سابقهٔ کار (سال)']};
 const C=(id,t,cat,m,p,h)=>({id,t,cat,m,p,h,by:'بنیاد',share:100,ok:1});
 let db={users:[],me:0,courses:[C(1,'پیشگیری از اعتیاد در مدرسه','آسیب‌های اجتماعی','حضوری',900000,16),C(2,'مهارت‌های فرزندپروری','خانواده','آنلاین',450000,12),C(3,'تاب‌آوری نوجوانان','روان‌شناسی','آنلاین',380000,8),C(4,'سواد رسانه‌ای و امنیت مجازی','فناوری','آنلاین',300000,6),C(5,'تربیت مربی پیشگیری','مربیگری','حضوری',2500000,40),C(6,'راه‌اندازی کسب‌وکار خانگی','کسب‌وکار','حضوری',600000,20)]};
 try{db=JSON.parse(localStorage.getItem('pa3'))||db}catch(e){}
-db.users.forEach(u=>{if(u.role=='student'&&u.st=='wait')u.st='ok'});
-const save=()=>{try{localStorage.setItem('pa3',JSON.stringify(db))}catch(e){}};
+const save=()=>{try{localStorage.setItem('pa3',JSON.stringify(db))}catch(e){say('حافظهٔ مرورگر پر است؛ عکس‌های کمتری ذخیره کنید.')}};
 const $=s=>document.querySelector(s),fa=n=>n.toLocaleString('fa-IR');
 const en=s=>s.trim().replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-let tab='dash',role='student',cat='',q='',mode='',pick=0,timer;
+let tab='dash',cat='',q='',mode='',pick=0,timer,qTimer,pendingCourse=0;
 const say=t=>{$('#msg').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('#msg').textContent='',4000)};
 const me=()=>db.users.find(u=>u.id==db.me);
 const ST={new:'پرونده ناقص',wait:'در انتظار بررسی مدیر',ok:'تأیید شده',no:'نیازمند اصلاح'};
@@ -72,58 +281,169 @@ const subs=c=>SUB[Object.keys(CATS).indexOf(c)]||[];
 [['خوشنویسی مقدماتی','هنر','خوشنویسی'],['کمک‌های اولیه','سلامت','کمک‌های اولیه'],['مدیریت خشم','مهارت‌های زندگی','مدیریت خشم'],['خلاقیت کودک','کودک و نوجوان','خلاقیت'],['مکالمهٔ انگلیسی','زبان‌های خارجی','انگلیسی'],['خیاطی از پایه','فنی و حرفه‌ای','خیاطی'],['آمادگی جسمانی','ورزش','آمادگی جسمانی']].forEach(([t,cat,sub],n)=>{if(!db.courses.some(c=>c.id==101+n))db.courses.push({...C(101+n,t,cat,n%2?'حضوری':'آنلاین',350000+n*50000,10+n*2),sub})});
 ['اعتیاد','فرزندپروری','تاب‌آوری','سواد رسانه‌ای','تربیت مربی','کارآفرینی'].forEach((x,n)=>{const c=db.courses.find(c=>c.id==n+1);if(c)c.sub=x});
 let sub='',sort='',cur=0;
-const cover=c=>{const[ic,col]=CATS[c.cat];return `<div class="cv" style="--c:${col}">${c.img?`<img src="${c.img}" alt="">`:''}<span>${c.cat}${c.sub?' / '+c.sub:''}</span><i aria-hidden="true">${ic}</i></div>`};
-const action=c=>{const u=me();return u&&u.mine.includes(c.id)?'<b>✓ ثبت‌نام شده</b>':`<button data-a="${pick==c.id?'pay':'buy'}" data-i="${c.id}">${pick==c.id?'پرداخت آزمایشی':'ثبت‌نام'}</button>`};
-const card=c=>`<article class="card">${cover(c)}<div class="pad"><h3>${esc(c.t)}</h3><p class="mut">👤 ${esc(c.by)}<br>${c.m=='آنلاین'?'💻':'📍'} ${c.m}، ⏱ ${fa(c.h)} ساعت</p><div class="row"><b>${fa(c.p)} تومان</b><button class="alt" data-a="see" data-i="${c.id}">جزئیات</button></div></div></article>`;
-const detail=()=>{const c=db.courses.find(x=>x.id==cur&&x.ok);if(!c)return V.courses();return `<div class="box" style="margin-top:16px;padding:0">${cover(c)}<div class="pad"><h2 style="margin-top:8px">${esc(c.t)}</h2><p>دورهٔ ${c.m} در حوزهٔ ${c.cat}، با ارائهٔ ${esc(c.by)}.</p><div class="stats">${stat(fa(c.h),'ساعت')}${stat(c.m,'نوع برگزاری')}${stat(fa(Math.ceil(c.h/2)),'جلسه (نمونه)')}</div><h3>سرفصل‌ها (نمونه)</h3>${['آشنایی و مفاهیم پایه','مهارت‌ها و تمرین عملی','بررسی موقعیت‌های واقعی','جمع‌بندی و آزمون'].map((x,n)=>`<details><summary>${fa(n+1)}. ${x}</summary><p class="mut">توضیح این بخش را مدرس تکمیل می‌کند.</p></details>`).join('')}<div class="row" style="margin-top:14px"><b>${fa(c.p)} تومان</b>${action(c)}</div></div></div>`};
-const grid=a=>a.length?`<div class="grid">${a.map(card).join('')}</div>`:'<div class="box">دوره‌ای برای نمایش نیست.</div>';
+
+// ---- BUILD CATEGORY MENU ----
+function buildCatMenu(){
+  $('#catMenu').innerHTML=Object.entries(CATS).map(([k,[ic,col]])=>{
+    const cnt=db.courses.filter(c=>c.ok&&c.cat==k).length;
+    return `<a href="#courses" data-a="go" data-i="${k}"><i>${ic}</i><span>${k}</span>${cnt?`<span class="cnt">${fa(cnt)}</span>`:''}</a>`;
+  }).join('');
+}
+
+// ---- RENDERING HELPERS ----
+const tiles=()=>`<div class="tiles">${Object.entries(CATS).map(([k,[ic,col]])=>`<button style="--c:${col}" data-a="go" data-i="${k}"><i aria-hidden="true">${ic}</i><b>${k}</b></button>`).join('')}</div>`;
+const cover=c=>{const[ic,col]=CATS[c.cat]||['📚','#3138a0'];return `<div class="cv" style="--c:${col}">${c.img?`<img src="${c.img}" alt="" loading="lazy">`:''}<span>${c.cat}${c.sub?' / '+esc(c.sub):''}</span><i aria-hidden="true">${ic}</i></div>`};
+const action=c=>{const u=me();return u&&u.mine.includes(c.id)?'<b style="color:var(--teal)">✓ ثبت‌نام شده</b>':`<button class="btn-sm" data-a="${pick==c.id?'pay':'buy'}" data-i="${c.id}">${pick==c.id?'پرداخت آزمایشی':'ثبت‌نام'}</button>`};
+const badgeFor=c=>{if(c.id%7==0)return'<span class="badge new">جدید</span>';if(c.id%5==0)return'<span class="badge">محبوب</span>';return''};
+const card=c=>`<article class="card">${badgeFor(c)}${cover(c)}<div class="pad"><h3>${esc(c.t)}</h3><p class="meta">👤 ${esc(c.by)} <span class="dot">·</span> ${c.m=='آنلاین'?'💻':'📍'} ${c.m} <span class="dot">·</span> ⏱ ${fa(c.h)} ساعت</p><div class="foot"><span class="price">${fa(c.p)} <small>تومان</small></span><button class="alt btn-sm" data-a="see" data-i="${c.id}">جزئیات</button></div></div></article>`;
+const grid=a=>a.length?`<div class="grid">${a.map(card).join('')}</div>`:'<div class="box empty">دوره‌ای برای نمایش نیست.</div>';
+const detail=()=>{const c=db.courses.find(x=>x.id==cur&&x.ok);if(!c)return V.courses();return `<div class="box" style="margin-top:16px;padding:0;overflow:hidden">${cover(c)}<div class="pad" style="padding:24px"><h2 style="margin:0 0 12px">${esc(c.t)}</h2><p class="mut">دورهٔ ${c.m} در حوزهٔ ${c.cat}، با ارائهٔ ${esc(c.by)}.</p><div class="stats">${stat(fa(c.h),'ساعت آموزش')}${stat(c.m,'نوع برگزاری')}${stat(fa(Math.ceil(c.h/2)),'جلسه (نمونه)')}</div><h3 style="margin-top:24px">سرفصل‌ها (نمونه)</h3>${['آشنایی و مفاهیم پایه','مهارت‌ها و تمرین عملی','بررسی موقعیت‌های واقعی','جمع‌بندی و آزمون'].map((x,n)=>`<details><summary>${fa(n+1)}. ${x}</summary><p class="mut">توضیح این بخش را مدرس تکمیل می‌کند.</p></details>`).join('')}<div class="row" id="payRow" style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line)"><b style="font-size:22px;color:var(--brand)">${fa(c.p)} تومان</b>${action(c)}</div></div></div>`};
 const chips=()=>`<div class="cats">${['',...Object.keys(CATS)].map(k=>`<button class="${cat==k?'on':''}" data-a="cat" data-i="${k}">${k?CATS[k][0]+' '+k:'همه'}</button>`).join('')}</div>`;
-const list=()=>{const a=db.courses.filter(c=>c.ok&&(!cat||c.cat==cat)&&(!sub||c.sub==sub)&&(!mode||c.m==mode)&&c.t.includes(q));if(sort)a.sort((x,y)=>sort=='up'?x.p-y.p:y.p-x.p);return `<p class="mut">${fa(a.length)} دوره</p>`+grid(a)};
+const list=()=>{const a=db.courses.filter(c=>c.ok&&(!cat||c.cat==cat)&&(!sub||c.sub==sub)&&(!mode||c.m==mode)&&c.t.includes(q));if(sort)a.sort((x,y)=>sort=='up'?x.p-y.p:y.p-x.p);return `<p class="mut" style="margin:12px 0">${fa(a.length)} دوره یافت شد</p>`+grid(a)};
 const subchips=()=>cat?`<div class="cats">${['',...subs(cat)].map(k=>`<button class="${sub==k?'on':''}" data-a="sub" data-i="${k}">${k||'همهٔ زیرشاخه‌ها'}</button>`).join('')}</div>`:'';
 const sel=(id,a)=>`<select id="${id}">${a.map(x=>`<option>${x}</option>`).join('')}</select>`;
-const profile=u=>`<div class="box"><h3>تکمیل ثبت‌نام و احراز هویت</h3>${F[u.role].map((f,i)=>`<label>${f}<input id="f${i}" value="${esc(u.info[i])}"></label>`).join('')}<h3>مدارک</h3><div class="grid">${DOCS[u.role].map((d,i)=>`<label class="drop">📎 ${d}<input type="file" id="d${i}" accept="image/*,.pdf"><span></span>${u.docs[i]?`<span class="mut">${esc(u.docs[i])}</span>`:''}</label>`).join('')}</div><button data-a="send">${u.role=='student'?'تکمیل ثبت‌نام':'ارسال برای بررسی'}</button></div>`;
-const stat=(n,l)=>`<div class="box stat"><b>${n}</b><span class="mut">${l}</span></div>`;
-function panel(u){const st=u.role=='student',own=db.courses.filter(c=>c.owner==u.id),mine=db.courses.filter(c=>u.mine.includes(c.id)),buyers=c=>db.users.filter(x=>x.mine.includes(c.id)).length;
-const tabs=[['dash','🏠 داشبورد'],...(st?[['my','📚 دوره‌های من']]:[['new','➕ تعریف دوره'],['own','💰 دوره‌ها و درآمد']]),['prof','🪪 پروفایل و مدارک']];
-const done=u.st=='ok',step=done?3:u.st=='wait'?2:1;
-let body;
-if(tab=='prof')body=st||u.st=='new'||u.st=='no'?profile(u):`<div class="box"><h3>${ST[u.st]}</h3>${F[u.role].map((f,i)=>`<p class="row"><span class="mut">${f}</span><span>${esc(u.info[i])}</span></p>`).join('')}</div>`;
-else if(tab=='my')body=grid(mine);
-else if(tab=='new')body=done?`<div class="box"><h3>تعریف دورهٔ جدید</h3><label class="drop">🖼️ تصویر دوره<input type="file" id="ci" accept="image/*"><span></span></label><label>عنوان<input id="ct"></label><label>زیرشاخه (اختیاری)<input id="cs"></label><label>حوزه${sel('cc',Object.keys(CATS))}</label><label>نوع برگزاری${sel('cm',['آنلاین','حضوری'])}</label><label>مدت (ساعت)<input id="ch" inputmode="numeric"></label><label>قیمت (تومان)<input id="cp" inputmode="numeric"></label><button data-a="course">ارسال برای تأیید</button></div>`:'<div class="box">تعریف دوره پس از تأیید مدیر فعال می‌شود.</div>';
-else if(tab=='own')body=`<div class="box">${own.map(c=>`<p class="row"><span>${esc(c.t)}<br><span class="mut">${c.ok?`${fa(buyers(c))} دانشجو، سهم بنیاد ${fa(c.share)}٪`:'در انتظار تأیید'}</span></span><b>${c.ok?fa(buyers(c)*c.p*(100-c.share)/100)+' تومان':''}</b></p>`).join('')||'هنوز دوره‌ای ندارید.'}</div>`;
-else body=`<div class="stats">${st?stat(fa(mine.length),'دورهٔ من')+stat(fa(mine.reduce((a,c)=>a+c.h,0)),'ساعت آموزش')+stat(fa(mine.reduce((a,c)=>a+c.p,0)),'پرداختی (تومان)'):stat(fa(own.length),'دوره')+stat(fa(own.reduce((a,c)=>a+buyers(c),0)),'دانشجو')+stat(fa(own.reduce((a,c)=>a+(c.ok?buyers(c)*c.p*(100-c.share)/100:0),0)),'درآمد (تومان)')}</div><div class="box"><h3>وضعیت حساب: ${st&&done?'ثبت‌نام کامل':ST[u.st]}</h3><progress max="3" value="${st&&done?3:step}"></progress>${u.st=='new'||u.st=='no'?'<p><button data-a="tab" data-i="prof">تکمیل ثبت‌نام</button></p>':st?'<p><a class="btn" href="#courses">انتخاب دورهٔ جدید</a></p>':''}</div>`;
-return `<div class="dash"><aside class="box"><label class="av" title="بارگذاری عکس">${u.pic?`<img src="${u.pic}" alt="عکس پروفایل">`:'📷'}<input type="file" id="pic" accept="image/*" hidden></label><small class="mut">برای تغییر عکس بزنید</small><h3>${esc(u.info[0]||u.ph)}</h3><p class="mut">${st?'دانشجو':'مدرس'}</p>${tabs.map(([k,n])=>`<button class="${tab==k?'':'side'}" data-a="tab" data-i="${k}">${n}</button>`).join('')}<button class="side" data-a="out">🚪 خروج</button></aside><section>${body}</section></div>`}
+const stat=(n,l)=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`;
+const profile=u=>`<div class="box"><h3>تکمیل ثبت‌نام و احراز هویت</h3>${F[u.role].map((f,i)=>`<label>${f}<input id="f${i}" value="${esc(u.info[i])}"></label>`).join('')}<h3 style="margin-top:24px">مدارک</h3><div class="grid">${DOCS[u.role].map((d,i)=>`<label class="drop">📎 ${d}<input type="file" id="d${i}" accept="image/*,.pdf" hidden><span></span>${u.docs[i]?`<span class="mut" style="display:block;font-size:12px">${esc(u.docs[i])}</span>`:''}</label>`).join('')}</div><button data-a="send" style="margin-top:16px">${u.role=='student'?'تکمیل ثبت‌نام':'ارسال برای بررسی'}</button></div>`;
+
+// ---- DASHBOARD PANEL ----
+function panel(u){
+  const st=u.role=='student',own=db.courses.filter(c=>c.owner==u.id),mine=db.courses.filter(c=>u.mine.includes(c.id)),buyers=c=>db.users.filter(x=>x.mine.includes(c.id)).length;
+  const tabs=[['dash','🏠 داشبورد'],...(st?[['my','📚 دوره‌های من']]:[['new','➕ تعریف دوره'],['own','💰 دوره‌ها و درآمد']]),['prof','🪪 پروفایل و مدارک']];
+  const done=u.st=='ok',step=done?3:u.st=='wait'?2:1;
+  let body;
+  if(tab=='prof')body=st||u.st=='new'||u.st=='no'?profile(u):`<div class="box"><h3>${ST[u.st]}</h3>${F[u.role].map((f,i)=>`<p class="row"><span class="mut">${f}</span><span>${esc(u.info[i])}</span></p>`).join('')}</div>`;
+  else if(tab=='my'){
+    body=mine.length?`${u.st!='ok'?'<div class="box" style="border-inline-start:4px solid var(--gold)"><b>⚠️ توجه:</b> برای فعال‌سازی کامل دوره‌های خریداری‌شده، لطفاً <button class="btn-sm" data-a="tab" data-i="prof">پرونده‌تان را تکمیل کنید</button>.</div>':''}<div class="grid">${mine.map(c=>{
+      const card_=`<article class="card">${cover(c)}<div class="pad"><h3>${esc(c.t)}</h3><p class="meta">👤 ${esc(c.by)} <span class="dot">·</span> ${c.m=='آنلاین'?'💻':'📍'} ${c.m} <span class="dot">·</span> ⏱ ${fa(c.h)} ساعت</p><div class="foot"><b style="color:${u.st=='ok'?'var(--teal)':'var(--gold)'}">${u.st=='ok'?'✓ فعال':'⏳ در انتظار تکمیل پرونده'}</b></div></div></article>`;return card_}).join('')}</div>`:'<div class="box empty">هنوز در دوره‌ای ثبت‌نام نکرده‌اید.</div>';
+  }
+  else if(tab=='new')body=done?`<div class="box"><h3>تعریف دورهٔ جدید</h3><label class="drop">🖼️ تصویر دوره<input type="file" id="ci" accept="image/*" hidden><span></span></label><label>عنوان<input id="ct"></label><label>زیرشاخه (اختیاری)<input id="cs"></label><label>حوزه${sel('cc',Object.keys(CATS))}</label><label>نوع برگزاری${sel('cm',['آنلاین','حضوری'])}</label><label>مدت (ساعت)<input id="ch" inputmode="numeric"></label><label>قیمت (تومان)<input id="cp" inputmode="numeric"></label><button data-a="course" style="margin-top:14px">ارسال برای تأیید</button></div>`:'<div class="box empty">تعریف دوره پس از تأیید مدیر فعال می‌شود.</div>';
+  else if(tab=='own')body=`<div class="box">${own.length?own.map(c=>`<p class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span>${esc(c.t)}<br><span class="mut" style="font-size:12px">${c.ok?`${fa(buyers(c))} دانشجو، سهم بنیاد ${fa(c.share)}٪`:'در انتظار تأیید'}</span></span><b style="color:var(--teal)">${c.ok?fa(buyers(c)*c.p*(100-c.share)/100)+' تومان':''}</b></p>`).join(''):'<div class="empty">هنوز دوره‌ای ندارید.</div>'}</div>`;
+  else body=`<div class="stats">${st?stat(fa(mine.length),'دورهٔ من')+stat(fa(mine.reduce((a,c)=>a+c.h,0)),'ساعت آموزش')+stat(fa(mine.reduce((a,c)=>a+c.p,0)),'پرداختی (تومان)'):stat(fa(own.length),'دوره')+stat(fa(own.reduce((a,c)=>a+buyers(c),0)),'دانشجو')+stat(fa(own.reduce((a,c)=>a+(c.ok?buyers(c)*c.p*(100-c.share)/100:0),0)),'درآمد (تومان)')}</div><div class="box"><h3>وضعیت حساب: ${st&&done?'✅ ثبت‌نام کامل':ST[u.st]}</h3><progress max="3" value="${st&&done?3:step}"></progress><p style="margin-top:12px">${u.st=='new'||u.st=='no'?'<button data-a="tab" data-i="prof">تکمیل ثبت‌نام</button>':st?'<a class="btn" href="#courses">انتخاب دورهٔ جدید</a>':'<span class="mut">پروندهٔ شما در حال بررسی است...</span>'}</p></div>`;
+  return `<div class="dash"><aside class="box"><label class="av" title="بارگذاری عکس">${u.pic?`<img src="${u.pic}" alt="عکس پروفایل">`:'📷'}<input type="file" id="pic" accept="image/*" hidden></label><small class="mut">برای تغییر عکس بزنید</small><h3 style="margin-top:10px">${esc(u.info[0]||u.ph)}</h3><p class="mut" style="margin:0 0 12px">${st?'🎒 دانشجو':'🎓 مدرس'}</p>${tabs.map(([k,n])=>`<button class="${tab==k?'':'side'}" data-a="tab" data-i="${k}">${n}</button>`).join('')}<button class="side" data-a="out" style="color:#e74c3c">🚪 خروج</button></aside><section class="panel-section">${body}</section></div>`
+}
+
+// ---- VIEWS ----
 const V={
-home:()=>`<section class="hero"><h1>هر مهارتی، یک قدم پیشگیری</h1><p>آموزش حضوری و آنلاین در همهٔ حوزه‌ها با مدرسان تأییدشده</p><input id="hq" placeholder="دنبال چه دوره‌ای هستید؟ بنویسید و Enter بزنید"></section><div class="stats" style="margin-top:14px">${stat(fa(db.courses.filter(c=>c.ok).length),'دورهٔ فعال')}${stat(fa(Object.keys(CATS).length),'حوزهٔ آموزشی')}${stat('۲ روش','حضوری و آنلاین')}</div><h2>حوزه‌های آموزشی</h2>${tiles()}<h2>دوره‌ها</h2>${grid(db.courses.filter(c=>c.ok).slice(0,6))}<p><a class="btn" href="#courses">همهٔ دوره‌ها</a></p>`,
+home:()=>{
+  const active=db.courses.filter(c=>c.ok);
+  const topRated=[...active].sort((a,b)=>b.h-a.h).slice(0,4);
+  return `<section class="hero"><h1>هر مهارتی، یک قدم پیشگیری</h1><p>آموزش حضوری و آنلاین در همهٔ حوزه‌ها با مدرسان تأییدشده</p><div class="search-bar"><input id="hq" placeholder="دنبال چه دوره‌ای هستید؟"><button data-a="search">🔍 جست‌وجو</button></div></section>
+  <div class="stats">${stat(fa(active.length),'دورهٔ فعال')}${stat(fa(Object.keys(CATS).length),'حوزهٔ آموزشی')}</div>
+  <div class="sec-head"><h2>حوزه‌های آموزشی</h2><a href="#courses" data-a="cat" data-i="">مشاهدهٔ همه →</a></div>${tiles()}
+  <div class="sec-head"><h2>دوره‌های محبوب</h2><a href="#courses">همهٔ دوره‌ها →</a></div>${grid(topRated)}
+  <div class="cta"><h2>آمادهٔ شروع یادگیری هستید؟</h2><p>همین حالا ثبت‌نام کنید و مسیر مهارت‌آموزی خود را آغاز کنید</p><a class="btn" href="#login">ورود / ثبت‌نام</a></div>`;
+},
 course:()=>detail(),
-courses:()=>`<h2>دوره‌ها</h2>${chips()}${subchips()}<input id="q" placeholder="جست‌وجو" value="${esc(q)}"><select id="m"><option value="">آنلاین و حضوری</option>${['آنلاین','حضوری'].map(x=>`<option ${mode==x?'selected':''}>${x}</option>`).join('')}</select><select id="so" aria-label="مرتب‌سازی"><option value="">پیشنهادی</option><option value="up" ${sort=='up'?'selected':''}>ارزان‌ترین</option><option value="down" ${sort=='down'?'selected':''}>گران‌ترین</option></select><div id="list">${list()}</div>`,
-login:()=>`<div class="box auth"><h2 style="margin-top:0">ورود یا ثبت‌نام</h2><p>ابتدا نقش خود را انتخاب کنید</p><div class="row">${[['student','🎒 دانشجو'],['teacher','🎓 مدرس']].map(([k,n])=>`<button class="${role==k?'':'alt'}" data-a="role" data-i="${k}">${n}</button>`).join('')}</div><input id="ph" inputmode="numeric" placeholder="شماره موبایل"><input id="code" inputmode="numeric" placeholder="کد تأیید (نمایشی: 1234)"><button data-a="login">ورود</button></div>`,
+courses:()=>`<h2 style="margin-top:20px">همهٔ دوره‌ها</h2>${chips()}${subchips()}<div class="box" style="padding:14px;margin-bottom:14px"><div style="display:grid;gap:10px;grid-template-columns:1fr 1fr 1fr" class="filters"><input id="q" placeholder="🔍 جست‌وجو..." value="${esc(q)}"><select id="m"><option value="">همه</option>${['آنلاین','حضوری'].map(x=>`<option ${mode==x?'selected':''}>${x}</option>`).join('')}</select><select id="so" aria-label="مرتب‌سازی"><option value="">پیشنهادی</option><option value="up" ${sort=='up'?'selected':''}>ارزان‌ترین</option><option value="down" ${sort=='down'?'selected':''}>گران‌ترین</option></select></div></div><div id="list">${list()}</div>`,
+login:()=>`<div class="box auth"><h2 style="margin-top:0">👋 ورود یا ثبت‌نام</h2>${pendingCourse?'<div class="box" style="background:var(--bg2);border-inline-start:4px solid var(--gold);margin-bottom:12px"><b>🎯 دورهٔ انتخابی شما</b><br><span class="mut">بعد از ورود، مستقیم به مرحلهٔ پرداخت می‌روید.</span></div>':''}<p class="mut">برای ثبت‌نام در دوره‌ها، شماره موبایل خود را وارد کنید.</p><label>شماره موبایل<input id="ph" inputmode="numeric" placeholder="۰۹۱۲۳۴۵۶۷۸۹" style="direction:ltr;text-align:left"></label><label>کد تأیید (نمایشی: ۱۲۳۴)<input id="code" inputmode="numeric" placeholder="۱۲۳۴" style="direction:ltr;text-align:left"></label><button data-a="login" style="width:100%;margin-top:14px">ورود به حساب</button><p class="mut" style="text-align:center;font-size:12px;margin-top:14px">با ورود، شرایط استفاده را می‌پذیرید.</p></div>`,
 panel:()=>me()?panel(me()):V.login(),
-admin:()=>`<h2>پرونده‌های در انتظار</h2>${db.users.filter(u=>u.st=='wait').map(u=>`<div class="box"><h3>${esc(u.info[0])} (${u.role=='student'?'دانشجو':'مدرس'})</h3><p class="mut">${esc(u.info.join('، '))}<br>${DOCS[u.role].map((d,i)=>u.docs[i]?d+': '+esc(u.docs[i]):'').filter(Boolean).join('<br>')}</p><button data-a="okU" data-i="${u.id}">تأیید</button> <button class="alt" data-a="noU" data-i="${u.id}">برگشت برای اصلاح</button></div>`).join('')||'<div class="box">موردی نیست.</div>'}<h2>دوره‌های در انتظار</h2>${db.courses.filter(c=>!c.ok).map(c=>`<div class="box">${esc(c.t)}، ${esc(c.by)}<label>درصد سهم بنیاد<input id="s${c.id}" inputmode="numeric" placeholder="مثلاً ۱۰ یا ۳۰"></label><button data-a="okC" data-i="${c.id}">تأیید و انتشار</button></div>`).join('')||'<div class="box">موردی نیست.</div>'}`
+admin:()=>`<h2 style="margin-top:20px">🔐 پنل مدیر</h2><h3>پرونده‌های در انتظار</h3>${db.users.filter(u=>u.st=='wait').map(u=>`<div class="box"><h3>${esc(u.info[0])} <span class="mut" style="font-weight:400;font-size:13px">(${u.role=='student'?'دانشجو':'مدرس'})</span></h3><p class="mut">${esc(u.info.join('، '))}<br>${DOCS[u.role].map((d,i)=>u.docs[i]?d+': '+esc(u.docs[i]):'').filter(Boolean).join('<br>')}</p><button data-a="okU" data-i="${u.id}">✓ تأیید</button> <button class="alt" data-a="noU" data-i="${u.id}">↺ برگشت برای اصلاح</button></div>`).join('')||'<div class="box empty">پرونده‌ای در انتظار نیست.</div>'}<h3 style="margin-top:28px">دوره‌های در انتظار</h3>${db.courses.filter(c=>!c.ok).map(c=>`<div class="box"><h3>${esc(c.t)}</h3><p class="mut">ارائه‌دهنده: ${esc(c.by)}</p><label>درصد سهم بنیاد<input id="s${c.id}" inputmode="numeric" placeholder="مثلاً ۱۰ یا ۳۰"></label><button data-a="okC" data-i="${c.id}" style="margin-top:8px">✓ تأیید و انتشار</button></div>`).join('')||'<div class="box empty">دوره‌ای در انتظار نیست.</div>'}`
 };
-function draw(){const u=me();$('#auth').innerHTML=`<a class="btn" href="#${u?'panel':'login'}">${u?(u.pic?`<img class="mini" src="${u.pic}" alt=""> `:'👤 ')+esc(u.info[0]||u.ph):'ورود | ثبت‌نام'}</a>`;$('#app').innerHTML=(V[location.hash.slice(1)]||V.home)()}
-addEventListener('hashchange',()=>{pick=0;draw();scrollTo(0,0)});
-addEventListener('input',e=>{if(['q','m','so'].includes(e.target.id)){q=$('#q').value;mode=$('#m').value;sort=$('#so').value;$('#list').innerHTML=list()}});
+
+// ---- DRAW ----
+function draw(resetScroll=false){
+  const u=me();
+  $('#auth').innerHTML=`<a class="btn btn-sm" href="#${u?'panel':'login'}">${u?(u.pic?`<img class="mini" src="${u.pic}" alt=""> `:'👤 ')+esc(u.info[0]||u.ph):'ورود | ثبت‌نام'}</a>`;
+  const hash=location.hash.slice(1)||'home';
+  $('#app').innerHTML=(V[hash]||V.home)();
+  document.querySelectorAll('nav > a').forEach(a=>a.classList.toggle('on',a.dataset.nav==hash));
+  buildCatMenu();
+  $('#catDrop')?.classList.remove('open');
+  $('#nav')?.classList.remove('open');
+  if(resetScroll)scrollTo(0,0);
+  $('#top').classList.toggle('show',scrollY>400);
+}
+
+// ---- EVENTS ----
+addEventListener('hashchange',()=>{pick=0;draw(true)});
+addEventListener('input',e=>{
+  if(['q','m','so'].includes(e.target.id)){
+    q=$('#q')?.value??q;mode=$('#m')?.value??mode;sort=$('#so')?.value??sort;
+    clearTimeout(qTimer);qTimer=setTimeout(()=>{const l=$('#list');if(l)l.innerHTML=list()},180);
+  }
+});
+addEventListener('scroll',()=>$('#top').classList.toggle('show',scrollY>400));
+$('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+$('#burger').onclick=()=>$('#nav').classList.toggle('open');
+$('#catDrop').addEventListener('click',e=>{
+  if(e.target.closest('[data-a="toggleCat"]')){e.preventDefault();$('#catDrop').classList.toggle('open')}
+});
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.dropdown'))$('#catDrop').classList.remove('open');
+});
+
 let coverImg='';
 const shrink=async(f,w)=>{const b=await createImageBitmap(f),k=Math.min(1,w/b.width),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)};
-addEventListener('change',async e=>{const t=e.target,f=t.files?.[0];if(!f)return;if(!f.type.startsWith('image/'))return;try{const url=await shrink(f,t.id=='ci'?640:256);if(t.id=='pic'){me().pic=url;save();draw()}else{if(t.id=='ci')coverImg=url;t.nextElementSibling.innerHTML=`<img src="${url}" alt="پیش‌نمایش">`}}catch(err){say('این تصویر خوانده نشد.')}});
-addEventListener('keydown',e=>{if(e.target.id=='hq'&&e.key=='Enter'){q=e.target.value;cat=mode='';location.hash='courses'}});
-addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.i,i=+v,u=me();
-if(a=='tab'){tab=v;return draw()}
-if(a=='see'){cur=i;pick=0;if(location.hash=='#course')return draw();location.hash='course';return}
-if(a=='sub'){sub=v;return draw()}
-if(a=='cat'){sub='';cat=v;return draw()}
-if(a=='go'){sub='';cat=v;q=mode='';location.hash='courses';return}
-if(a=='role'){const p=$('#ph').value;role=v;draw();$('#ph').value=p;return}
-if(a=='login'){const ph=en($('#ph').value);if(!/^09\d{9}$/.test(ph)||en($('#code').value)!='1234')return say('موبایل ۱۱ رقمی و کد ۱۲۳۴ را وارد کنید.');let x=db.users.find(y=>y.ph==ph&&y.role==role);if(!x){x={id:Date.now(),ph,role,st:'new',info:[],docs:[],mine:[]};db.users.push(x)}db.me=x.id;tab='dash';save();location.hash='panel';return draw()}
-if(a=='out'){db.me=0;tab='dash';location.hash='home'}
-if(a=='buy'){if(!u){location.hash='login';return say('اول وارد شوید.')}if(u.role!='student')return say('خرید با حساب دانشجو است.');if(u.st=='new'||u.st=='no'){location.hash='panel';return say('اول ثبت‌نام خود را تکمیل کنید.')}pick=i}
-if(a=='pay'){u.mine.push(i);pick=0;say('ثبت‌نام انجام شد.')}
-if(a=='send'){const info=F[u.role].map((_,k)=>$('#f'+k).value.trim()),docs=DOCS[u.role].map((_,k)=>$('#d'+k).files[0]?.name||u.docs[k]||'');if(info.some(x=>!x)||docs.slice(0,-1).some(x=>!x))return say('همهٔ مشخصات و مدارک، به‌جز «سایر»، لازم است.');Object.assign(u,{info,docs,st:u.role=='student'?'ok':'wait'});tab='dash';say(u.role=='student'?'ثبت‌نام شما کامل شد.':'پرونده برای مدیر ارسال شد.')}
-if(a=='course'){const t=$('#ct').value.trim(),h=+en($('#ch').value),p=+en($('#cp').value);if(!t||!(h>0)||!(p>0))return say('عنوان، ساعت و قیمت را درست وارد کنید.');db.courses.push({id:Date.now(),owner:u.id,by:u.info[0],t,h,p,cat:$('#cc').value,m:$('#cm').value,sub:esc($('#cs').value.trim()),img:coverImg,ok:0});coverImg='';say('دوره برای تأیید ارسال شد.')}
-if(a=='okU'||a=='noU')db.users.find(x=>x.id==i).st=a=='okU'?'ok':'no';
-if(a=='okC'){const s=en($('#s'+i).value),c=db.courses.find(x=>x.id==i);if(s===''||!(+s>=0&&+s<=100))return say('درصد را بین ۰ تا ۱۰۰ وارد کنید.');c.share=+s;c.ok=1}
-save();draw()});
+addEventListener('change',async e=>{
+  const t=e.target,f=t.files?.[0];if(!f)return;if(!f.type.startsWith('image/'))return;
+  try{
+    const url=await shrink(f,t.id=='ci'?640:256);
+    if(t.id=='pic'){me().pic=url;save();draw()}
+    else{if(t.id=='ci')coverImg=url;const s=t.nextElementSibling;if(s)s.innerHTML=`<img src="${url}" alt="پیش‌نمایش">`}
+  }catch(err){say('این تصویر خوانده نشد.')}
+});
+addEventListener('keydown',e=>{
+  if(e.target.id=='hq'&&e.key=='Enter'){q=e.target.value;cat=mode='';location.hash='courses'}
+  if(e.key=='Escape')$('#catDrop').classList.remove('open');
+});
+
+addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const a=b.dataset.a,v=b.dataset.i,i=+v,u=me();
+  if(a=='toggleCat')return;
+  if(a=='tab'){tab=v;return draw()}
+  if(a=='see'){cur=i;pick=0;if(location.hash=='#course')return draw();location.hash='course';return}
+  if(a=='sub'){sub=v;return draw()}
+  if(a=='cat'){sub='';cat=v;location.hash='courses';return}
+  if(a=='go'){sub='';cat=v;q=mode='';location.hash='courses';return}
+  if(a=='search'){q=$('#hq').value;cat=mode='';location.hash='courses';return}
+  if(a=='login'){
+    const ph=en($('#ph').value);
+    if(!/^09\d{9}$/.test(ph)||en($('#code').value)!='1234')return say('موبایل ۱۱ رقمی و کد ۱۲۳۴ را وارد کنید.');
+    let x=db.users.find(y=>y.ph==ph);
+    if(!x){x={id:Date.now(),ph,role:'student',st:'new',info:[],docs:[],mine:[]};db.users.push(x)}
+    db.me=x.id;save();
+    // اگر کاربر برای خرید آمده → مستقیم به پرداخت در همون صفحهٔ دوره
+    if(pendingCourse){const cid=pendingCourse;pendingCourse=0;cur=cid;pick=cid;location.hash='course';draw(true);say('🎯 حالا پرداخت را بزنید تا دوره فعال شود.');return}
+    tab='dash';location.hash='panel';return
+  }
+  if(a=='out'){db.me=0;tab='dash';location.hash='home';return}
+  if(a=='buy'){
+    if(!u){pendingCourse=i;location.hash='login';return say('برای ثبت‌نام، ابتدا وارد شوید.')}
+    pick=i;
+    // فقط دکمه رو عوض کن، بدون رندر کامل و بدون اسکرول
+    b.outerHTML=`<button class="btn-sm" data-a="pay" data-i="${i}">پرداخت آزمایشی</button>`;
+    return
+  }
+  if(a=='pay'){
+    if(!u)return;
+    u.mine.push(i);pick=0;save();
+    if(u.st!='ok'){
+      tab='prof';say('✅ پرداخت انجام شد. برای فعال‌سازی کامل دوره، پرونده‌تان را تکمیل کنید.');
+    }else{
+      tab='my';say('✅ ثبت‌نام انجام شد و دوره فعال است.');
+    }
+    location.hash='panel';return
+  }
+  if(a=='send'){
+    const info=F[u.role].map((_,k)=>$('#f'+k).value.trim()),docs=DOCS[u.role].map((_,k)=>$('#d'+k).files[0]?.name||u.docs[k]||'');
+    if(info.some(x=>!x)||docs.slice(0,-1).some(x=>!x))return say('همهٔ مشخصات و مدارک، به‌جز «سایر»، لازم است.');
+    Object.assign(u,{info,docs,st:u.role=='student'?'ok':'wait'});tab='dash';say(u.role=='student'?'✅ ثبت‌نام شما کامل شد و دوره‌ها فعال شدند.':'📨 پرونده برای مدیر ارسال شد.')
+  }
+  if(a=='course'){
+    const t=$('#ct').value.trim(),h=+en($('#ch').value),p=+en($('#cp').value);
+    if(!t||!(h>0)||!(p>0))return say('عنوان، ساعت و قیمت را درست وارد کنید.');
+    db.courses.push({id:Date.now(),owner:u.id,by:u.info[0],t,h,p,cat:$('#cc').value,m:$('#cm').value,sub:$('#cs').value.trim(),img:coverImg,ok:0});
+    coverImg='';say('📨 دوره برای تأیید ارسال شد.')
+  }
+  if(a=='okU'||a=='noU')db.users.find(x=>x.id==i).st=a=='okU'?'ok':'no';
+  if(a=='okC'){
+    const s=en($('#s'+i).value),c=db.courses.find(x=>x.id==i);
+    if(s===''||!(+s>=0&&+s<=100))return say('درصد را بین ۰ تا ۱۰۰ وارد کنید.');
+    c.share=+s;c.ok=1
+  }
+  save();draw();
+});
 draw();
 </script>
 </body>
