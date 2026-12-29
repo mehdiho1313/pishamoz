@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>پیش‌آموز</title>
+<meta name="claude:search" content="نمونهٔ نمایشی سامانهٔ آموزشی پیش‌آموز با دسته‌بندی و فیلتر دوره‌ها، ورود با موبایل برای دانشجو و مدرس، تکمیل پرونده و مدارک، تأیید مدیر و تعیین درصد سهم بنیاد.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5fb;--card:#fff;--ink:#171a3d;--mut:#5d6185;--line:#e1e3f0;--brand:#3138a0;--on:#fff;--gold:#e9b44c;--teal:#0f8b8d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d0f22;--card:#171a35;--ink:#eceefe;--mut:#a3a7cc;--line:#2b2f55;--brand:#9aa2ff;--on:#10123a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d0f22;--card:#171a35;--ink:#eceefe;--mut:#a3a7cc;--line:#2b2f55;--brand:#9aa2ff;--on:#10123a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.9 Vazirmatn,Tahoma,sans-serif}
+a{color:inherit;text-decoration:none}.w{max-width:1100px;margin:auto;padding:0 18px}
+.top{background:#141750;color:#cfd2ff;font-size:12px;padding:4px 0;border-bottom:3px solid var(--gold)}
+header .w{display:flex;gap:16px;align-items:center;padding-block:12px}.logo{font-weight:900;font-size:24px;color:var(--brand)}#auth{margin-inline-start:auto}
+.tiles button{text-align:start;background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:18px;padding:14px}.tiles i{font-size:32px;font-style:normal}.tiles b,.tiles small{display:block}.tiles small{color:var(--mut);font-weight:400}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.btn,button{font:inherit;font-weight:600;background:var(--brand);color:var(--on);border:0;border-radius:12px;padding:8px 18px;cursor:pointer}
+.alt{background:transparent;color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.hero{background:#1d216b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='%23e9b44c' stroke-opacity='.22'%3E%3Cpath d='M20 20h40v40H20zM40 12l28 28-28 28-28-28zM0 40h12M68 40h12M40 0v12M40 68v12'/%3E%3C/svg%3E");color:#fff;text-align:center;padding:56px 18px;border-radius:28px}
+.hero input{max-width:460px;background:#fff;color:#171a3d;border:0}
+h1{font-size:clamp(28px,6vw,48px);font-weight:900;margin:0;line-height:1.6}h2{margin:32px 0 12px}h3{margin:0 0 6px;font-size:17px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.cats{display:flex;gap:10px;overflow-x:auto;padding:4px 0}.cats button{white-space:nowrap;background:var(--card);color:var(--ink);border:1px solid var(--line)}.cats button.on{background:var(--brand);color:var(--on)}
+.box,.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}.box{padding:20px;margin-bottom:12px}
+.cv{background:var(--c);color:#fff;padding:14px 18px;min-height:130px;display:flex;justify-content:space-between;align-items:end}.cv i{font-size:48px;font-style:normal}
+.pad{padding:14px 18px}.mut{color:var(--mut)}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+input,select{font:inherit;width:100%;padding:10px 12px;margin:5px 0;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+label{display:block;font-weight:600;font-size:13px}.auth{max-width:420px;margin:24px auto}
+:focus-visible{outline:3px solid var(--gold)}
+#msg{position:fixed;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--gold);color:#2b1c00;padding:10px 16px;border-radius:12px;max-width:460px;margin:auto}#msg:empty{display:none}
+footer{background:#141750;color:#cfd2ff;margin-top:40px;padding:24px 0;font-size:13px}
+.dash{display:grid;gap:14px;grid-template-columns:230px 1fr;margin-top:16px;align-items:start}@media(max-width:700px){.dash{grid-template-columns:1fr}}
+aside{text-align:center}aside button{display:block;width:100%;margin-top:6px;text-align:start}.side{background:transparent;color:var(--ink)}
+.av{width:72px;height:72px;margin:auto;border-radius:50%;background:var(--brand);color:var(--on);display:grid;place-items:center;font-size:30px;font-weight:900}
+.stats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:12px}.stat{margin:0;border-top:4px solid var(--gold)}.stat b{display:block;font-size:24px}progress{width:100%;accent-color:var(--brand)}
+.cv{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--c),#171a4d)}.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}.cv span,.cv i{position:relative}
+.card,.tiles button{transition:transform .2s,box-shadow .2s}.card:hover,.tiles button:hover{transform:translateY(-3px);box-shadow:0 12px 28px #1d216b26}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line)}body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:9}
+.av{overflow:hidden;cursor:pointer}.av img{width:100%;height:100%;object-fit:cover}.mini{width:26px;height:26px;border-radius:50%;vertical-align:middle;object-fit:cover}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:12px;margin:6px 0}.drop img{max-width:100%;max-height:120px;border-radius:8px}details{border-bottom:1px solid var(--line);padding:8px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w">بنیاد پیشگیری از آسیب‌های اجتماعی کشور، نسخهٔ نمایشی</div></div>
+<header><div class="w"><a class="logo" href="#home">پیش‌آموز</a><a href="#home">خانه</a><a href="#courses">دوره‌ها</a><span id="auth"></span></div></header>
+<main class="w" id="app"></main>
+<p id="msg" role="status"></p>
+<footer><div class="w">پیش‌آموز، سامانهٔ ملی آموزش مهارت<br>نمایشی است: مدرک واقعی بارگذاری نکنید؛ فقط نام فایل در همین مرورگر ثبت می‌شود و پرداخت آزمایشی است.<br><a href="#admin"><u>پنل مدیر</u></a></div></footer>
+<script>
+const CATS={'آسیب‌های اجتماعی':['🛡️','#3138a0'],'خانواده':['🏡','#0f8b8d'],'روان‌شناسی':['🧠','#7a3e9d'],'فناوری':['💻','#1769aa'],'کسب‌وکار':['📈','#a85d12'],'هنر':['🎨','#b03a5b'],'سلامت':['🩺','#2e7d4f'],'مربیگری':['🎓','#8a6a10'],'مهارت‌های زندگی':['🌱','#3c7d22'],'کودک و نوجوان':['🧒','#c0562b'],'زبان‌های خارجی':['🌍','#22688a'],'فنی و حرفه‌ای':['🛠️','#5b6472'],'ورزش':['⚽','#1f7a63']};
+const DESC=['اعتیاد، خشونت و آسیب‌ها','زوجین و فرزندپروری','سلامت روان و مشاوره','رایانه و سواد رسانه‌ای','شغل، فروش و مدیریت','هنرهای دستی و تجسمی','تغذیه و بهداشت','تربیت مربی و مدرس','ارتباط و تصمیم‌گیری','رشد و آموزش فرزندان','انگلیسی، عربی و دیگر زبان‌ها','مهارت‌های اشتغال','آمادگی و نشاط'];
+const tiles=()=>`<div class="tiles">${Object.entries(CATS).map(([k,[ic,col]],n)=>{const x=db.courses.filter(c=>c.ok&&c.cat==k).length;return `<button style="--c:${col}" data-a="go" data-i="${k}"><i aria-hidden="true">${ic}</i><b>${k}</b><small>${DESC[n]}</small><small>${x?fa(x)+' دوره':'به‌زودی'}</small></button>`}).join('')}</div>`;
+const DOCS={student:['کارت ملی (رو)','کارت ملی (پشت)','صفحهٔ اول شناسنامه','عکس پرسنلی','سایر مدارک'],teacher:['کارت ملی (رو)','کارت ملی (پشت)','صفحهٔ اول شناسنامه','عکس پرسنلی','مدرک تحصیلی','رزومه','سوابق آموزشی','مجوزها','سایر مدارک']};
+const F={student:['نام و نام خانوادگی','کد ملی','تاریخ تولد','استان و شهر'],teacher:['نام و نام خانوادگی یا مؤسسه','کد ملی یا شناسهٔ ملی','تاریخ تولد یا تأسیس','استان و شهر','نشانی','رشته و تخصص','سابقهٔ کار (سال)']};
+const C=(id,t,cat,m,p,h)=>({id,t,cat,m,p,h,by:'بنیاد',share:100,ok:1});
+let db={users:[],me:0,courses:[C(1,'پیشگیری از اعتیاد در مدرسه','آسیب‌های اجتماعی','حضوری',900000,16),C(2,'مهارت‌های فرزندپروری','خانواده','آنلاین',450000,12),C(3,'تاب‌آوری نوجوانان','روان‌شناسی','آنلاین',380000,8),C(4,'سواد رسانه‌ای و امنیت مجازی','فناوری','آنلاین',300000,6),C(5,'تربیت مربی پیشگیری','مربیگری','حضوری',2500000,40),C(6,'راه‌اندازی کسب‌وکار خانگی','کسب‌وکار','حضوری',600000,20)]};
+try{db=JSON.parse(localStorage.getItem('pa3'))||db}catch(e){}
+db.users.forEach(u=>{if(u.role=='student'&&u.st=='wait')u.st='ok'});
+const save=()=>{try{localStorage.setItem('pa3',JSON.stringify(db))}catch(e){}};
+const $=s=>document.querySelector(s),fa=n=>n.toLocaleString('fa-IR');
+const en=s=>s.trim().replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let tab='dash',role='student',cat='',q='',mode='',pick=0,timer;
+const say=t=>{$('#msg').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('#msg').textContent='',4000)};
+const me=()=>db.users.find(u=>u.id==db.me);
+const ST={new:'پرونده ناقص',wait:'در انتظار بررسی مدیر',ok:'تأیید شده',no:'نیازمند اصلاح'};
+const SUB=['اعتیاد,خشونت,طلاق','فرزندپروری,زوجین','تاب‌آوری,مشاوره','سواد رسانه‌ای,برنامه‌نویسی','کارآفرینی,فروش','صنایع دستی,خوشنویسی','تغذیه,کمک‌های اولیه','تربیت مربی,روش تدریس','گفت‌وگو,مدیریت خشم','خلاقیت,آمادگی مدرسه','انگلیسی,عربی','برق,خیاطی','آمادگی جسمانی,یوگا'].map(x=>x.split(','));
+const subs=c=>SUB[Object.keys(CATS).indexOf(c)]||[];
+[['خوشنویسی مقدماتی','هنر','خوشنویسی'],['کمک‌های اولیه','سلامت','کمک‌های اولیه'],['مدیریت خشم','مهارت‌های زندگی','مدیریت خشم'],['خلاقیت کودک','کودک و نوجوان','خلاقیت'],['مکالمهٔ انگلیسی','زبان‌های خارجی','انگلیسی'],['خیاطی از پایه','فنی و حرفه‌ای','خیاطی'],['آمادگی جسمانی','ورزش','آمادگی جسمانی']].forEach(([t,cat,sub],n)=>{if(!db.courses.some(c=>c.id==101+n))db.courses.push({...C(101+n,t,cat,n%2?'حضوری':'آنلاین',350000+n*50000,10+n*2),sub})});
+['اعتیاد','فرزندپروری','تاب‌آوری','سواد رسانه‌ای','تربیت مربی','کارآفرینی'].forEach((x,n)=>{const c=db.courses.find(c=>c.id==n+1);if(c)c.sub=x});
+let sub='',sort='',cur=0;
+const cover=c=>{const[ic,col]=CATS[c.cat];return `<div class="cv" style="--c:${col}">${c.img?`<img src="${c.img}" alt="">`:''}<span>${c.cat}${c.sub?' / '+c.sub:''}</span><i aria-hidden="true">${ic}</i></div>`};
+const action=c=>{const u=me();return u&&u.mine.includes(c.id)?'<b>✓ ثبت‌نام شده</b>':`<button data-a="${pick==c.id?'pay':'buy'}" data-i="${c.id}">${pick==c.id?'پرداخت آزمایشی':'ثبت‌نام'}</button>`};
+const card=c=>`<article class="card">${cover(c)}<div class="pad"><h3>${esc(c.t)}</h3><p class="mut">👤 ${esc(c.by)}<br>${c.m=='آنلاین'?'💻':'📍'} ${c.m}، ⏱ ${fa(c.h)} ساعت</p><div class="row"><b>${fa(c.p)} تومان</b><button class="alt" data-a="see" data-i="${c.id}">جزئیات</button></div></div></article>`;
+const detail=()=>{const c=db.courses.find(x=>x.id==cur&&x.ok);if(!c)return V.courses();return `<div class="box" style="margin-top:16px;padding:0">${cover(c)}<div class="pad"><h2 style="margin-top:8px">${esc(c.t)}</h2><p>دورهٔ ${c.m} در حوزهٔ ${c.cat}، با ارائهٔ ${esc(c.by)}.</p><div class="stats">${stat(fa(c.h),'ساعت')}${stat(c.m,'نوع برگزاری')}${stat(fa(Math.ceil(c.h/2)),'جلسه (نمونه)')}</div><h3>سرفصل‌ها (نمونه)</h3>${['آشنایی و مفاهیم پایه','مهارت‌ها و تمرین عملی','بررسی موقعیت‌های واقعی','جمع‌بندی و آزمون'].map((x,n)=>`<details><summary>${fa(n+1)}. ${x}</summary><p class="mut">توضیح این بخش را مدرس تکمیل می‌کند.</p></details>`).join('')}<div class="row" style="margin-top:14px"><b>${fa(c.p)} تومان</b>${action(c)}</div></div></div>`};
+const grid=a=>a.length?`<div class="grid">${a.map(card).join('')}</div>`:'<div class="box">دوره‌ای برای نمایش نیست.</div>';
+const chips=()=>`<div class="cats">${['',...Object.keys(CATS)].map(k=>`<button class="${cat==k?'on':''}" data-a="cat" data-i="${k}">${k?CATS[k][0]+' '+k:'همه'}</button>`).join('')}</div>`;
+const list=()=>{const a=db.courses.filter(c=>c.ok&&(!cat||c.cat==cat)&&(!sub||c.sub==sub)&&(!mode||c.m==mode)&&c.t.includes(q));if(sort)a.sort((x,y)=>sort=='up'?x.p-y.p:y.p-x.p);return `<p class="mut">${fa(a.length)} دوره</p>`+grid(a)};
+const subchips=()=>cat?`<div class="cats">${['',...subs(cat)].map(k=>`<button class="${sub==k?'on':''}" data-a="sub" data-i="${k}">${k||'همهٔ زیرشاخه‌ها'}</button>`).join('')}</div>`:'';
+const sel=(id,a)=>`<select id="${id}">${a.map(x=>`<option>${x}</option>`).join('')}</select>`;
+const profile=u=>`<div class="box"><h3>تکمیل ثبت‌نام و احراز هویت</h3>${F[u.role].map((f,i)=>`<label>${f}<input id="f${i}" value="${esc(u.info[i])}"></label>`).join('')}<h3>مدارک</h3><div class="grid">${DOCS[u.role].map((d,i)=>`<label class="drop">📎 ${d}<input type="file" id="d${i}" accept="image/*,.pdf"><span></span>${u.docs[i]?`<span class="mut">${esc(u.docs[i])}</span>`:''}</label>`).join('')}</div><button data-a="send">${u.role=='student'?'تکمیل ثبت‌نام':'ارسال برای بررسی'}</button></div>`;
+const stat=(n,l)=>`<div class="box stat"><b>${n}</b><span class="mut">${l}</span></div>`;
+function panel(u){const st=u.role=='student',own=db.courses.filter(c=>c.owner==u.id),mine=db.courses.filter(c=>u.mine.includes(c.id)),buyers=c=>db.users.filter(x=>x.mine.includes(c.id)).length;
+const tabs=[['dash','🏠 داشبورد'],...(st?[['my','📚 دوره‌های من']]:[['new','➕ تعریف دوره'],['own','💰 دوره‌ها و درآمد']]),['prof','🪪 پروفایل و مدارک']];
+const done=u.st=='ok',step=done?3:u.st=='wait'?2:1;
+let body;
+if(tab=='prof')body=st||u.st=='new'||u.st=='no'?profile(u):`<div class="box"><h3>${ST[u.st]}</h3>${F[u.role].map((f,i)=>`<p class="row"><span class="mut">${f}</span><span>${esc(u.info[i])}</span></p>`).join('')}</div>`;
+else if(tab=='my')body=grid(mine);
+else if(tab=='new')body=done?`<div class="box"><h3>تعریف دورهٔ جدید</h3><label class="drop">🖼️ تصویر دوره<input type="file" id="ci" accept="image/*"><span></span></label><label>عنوان<input id="ct"></label><label>زیرشاخه (اختیاری)<input id="cs"></label><label>حوزه${sel('cc',Object.keys(CATS))}</label><label>نوع برگزاری${sel('cm',['آنلاین','حضوری'])}</label><label>مدت (ساعت)<input id="ch" inputmode="numeric"></label><label>قیمت (تومان)<input id="cp" inputmode="numeric"></label><button data-a="course">ارسال برای تأیید</button></div>`:'<div class="box">تعریف دوره پس از تأیید مدیر فعال می‌شود.</div>';
+else if(tab=='own')body=`<div class="box">${own.map(c=>`<p class="row"><span>${esc(c.t)}<br><span class="mut">${c.ok?`${fa(buyers(c))} دانشجو، سهم بنیاد ${fa(c.share)}٪`:'در انتظار تأیید'}</span></span><b>${c.ok?fa(buyers(c)*c.p*(100-c.share)/100)+' تومان':''}</b></p>`).join('')||'هنوز دوره‌ای ندارید.'}</div>`;
+else body=`<div class="stats">${st?stat(fa(mine.length),'دورهٔ من')+stat(fa(mine.reduce((a,c)=>a+c.h,0)),'ساعت آموزش')+stat(fa(mine.reduce((a,c)=>a+c.p,0)),'پرداختی (تومان)'):stat(fa(own.length),'دوره')+stat(fa(own.reduce((a,c)=>a+buyers(c),0)),'دانشجو')+stat(fa(own.reduce((a,c)=>a+(c.ok?buyers(c)*c.p*(100-c.share)/100:0),0)),'درآمد (تومان)')}</div><div class="box"><h3>وضعیت حساب: ${st&&done?'ثبت‌نام کامل':ST[u.st]}</h3><progress max="3" value="${st&&done?3:step}"></progress>${u.st=='new'||u.st=='no'?'<p><button data-a="tab" data-i="prof">تکمیل ثبت‌نام</button></p>':st?'<p><a class="btn" href="#courses">انتخاب دورهٔ جدید</a></p>':''}</div>`;
+return `<div class="dash"><aside class="box"><label class="av" title="بارگذاری عکس">${u.pic?`<img src="${u.pic}" alt="عکس پروفایل">`:'📷'}<input type="file" id="pic" accept="image/*" hidden></label><small class="mut">برای تغییر عکس بزنید</small><h3>${esc(u.info[0]||u.ph)}</h3><p class="mut">${st?'دانشجو':'مدرس'}</p>${tabs.map(([k,n])=>`<button class="${tab==k?'':'side'}" data-a="tab" data-i="${k}">${n}</button>`).join('')}<button class="side" data-a="out">🚪 خروج</button></aside><section>${body}</section></div>`}
+const V={
+home:()=>`<section class="hero"><h1>هر مهارتی، یک قدم پیشگیری</h1><p>آموزش حضوری و آنلاین در همهٔ حوزه‌ها با مدرسان تأییدشده</p><input id="hq" placeholder="دنبال چه دوره‌ای هستید؟ بنویسید و Enter بزنید"></section><div class="stats" style="margin-top:14px">${stat(fa(db.courses.filter(c=>c.ok).length),'دورهٔ فعال')}${stat(fa(Object.keys(CATS).length),'حوزهٔ آموزشی')}${stat('۲ روش','حضوری و آنلاین')}</div><h2>حوزه‌های آموزشی</h2>${tiles()}<h2>دوره‌ها</h2>${grid(db.courses.filter(c=>c.ok).slice(0,6))}<p><a class="btn" href="#courses">همهٔ دوره‌ها</a></p>`,
+course:()=>detail(),
+courses:()=>`<h2>دوره‌ها</h2>${chips()}${subchips()}<input id="q" placeholder="جست‌وجو" value="${esc(q)}"><select id="m"><option value="">آنلاین و حضوری</option>${['آنلاین','حضوری'].map(x=>`<option ${mode==x?'selected':''}>${x}</option>`).join('')}</select><select id="so" aria-label="مرتب‌سازی"><option value="">پیشنهادی</option><option value="up" ${sort=='up'?'selected':''}>ارزان‌ترین</option><option value="down" ${sort=='down'?'selected':''}>گران‌ترین</option></select><div id="list">${list()}</div>`,
+login:()=>`<div class="box auth"><h2 style="margin-top:0">ورود یا ثبت‌نام</h2><p>ابتدا نقش خود را انتخاب کنید</p><div class="row">${[['student','🎒 دانشجو'],['teacher','🎓 مدرس']].map(([k,n])=>`<button class="${role==k?'':'alt'}" data-a="role" data-i="${k}">${n}</button>`).join('')}</div><input id="ph" inputmode="numeric" placeholder="شماره موبایل"><input id="code" inputmode="numeric" placeholder="کد تأیید (نمایشی: 1234)"><button data-a="login">ورود</button></div>`,
+panel:()=>me()?panel(me()):V.login(),
+admin:()=>`<h2>پرونده‌های در انتظار</h2>${db.users.filter(u=>u.st=='wait').map(u=>`<div class="box"><h3>${esc(u.info[0])} (${u.role=='student'?'دانشجو':'مدرس'})</h3><p class="mut">${esc(u.info.join('، '))}<br>${DOCS[u.role].map((d,i)=>u.docs[i]?d+': '+esc(u.docs[i]):'').filter(Boolean).join('<br>')}</p><button data-a="okU" data-i="${u.id}">تأیید</button> <button class="alt" data-a="noU" data-i="${u.id}">برگشت برای اصلاح</button></div>`).join('')||'<div class="box">موردی نیست.</div>'}<h2>دوره‌های در انتظار</h2>${db.courses.filter(c=>!c.ok).map(c=>`<div class="box">${esc(c.t)}، ${esc(c.by)}<label>درصد سهم بنیاد<input id="s${c.id}" inputmode="numeric" placeholder="مثلاً ۱۰ یا ۳۰"></label><button data-a="okC" data-i="${c.id}">تأیید و انتشار</button></div>`).join('')||'<div class="box">موردی نیست.</div>'}`
+};
+function draw(){const u=me();$('#auth').innerHTML=`<a class="btn" href="#${u?'panel':'login'}">${u?(u.pic?`<img class="mini" src="${u.pic}" alt=""> `:'👤 ')+esc(u.info[0]||u.ph):'ورود | ثبت‌نام'}</a>`;$('#app').innerHTML=(V[location.hash.slice(1)]||V.home)()}
+addEventListener('hashchange',()=>{pick=0;draw();scrollTo(0,0)});
+addEventListener('input',e=>{if(['q','m','so'].includes(e.target.id)){q=$('#q').value;mode=$('#m').value;sort=$('#so').value;$('#list').innerHTML=list()}});
+let coverImg='';
+const shrink=async(f,w)=>{const b=await createImageBitmap(f),k=Math.min(1,w/b.width),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.8)};
+addEventListener('change',async e=>{const t=e.target,f=t.files?.[0];if(!f)return;if(!f.type.startsWith('image/'))return;try{const url=await shrink(f,t.id=='ci'?640:256);if(t.id=='pic'){me().pic=url;save();draw()}else{if(t.id=='ci')coverImg=url;t.nextElementSibling.innerHTML=`<img src="${url}" alt="پیش‌نمایش">`}}catch(err){say('این تصویر خوانده نشد.')}});
+addEventListener('keydown',e=>{if(e.target.id=='hq'&&e.key=='Enter'){q=e.target.value;cat=mode='';location.hash='courses'}});
+addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.i,i=+v,u=me();
+if(a=='tab'){tab=v;return draw()}
+if(a=='see'){cur=i;pick=0;if(location.hash=='#course')return draw();location.hash='course';return}
+if(a=='sub'){sub=v;return draw()}
+if(a=='cat'){sub='';cat=v;return draw()}
+if(a=='go'){sub='';cat=v;q=mode='';location.hash='courses';return}
+if(a=='role'){const p=$('#ph').value;role=v;draw();$('#ph').value=p;return}
+if(a=='login'){const ph=en($('#ph').value);if(!/^09\d{9}$/.test(ph)||en($('#code').value)!='1234')return say('موبایل ۱۱ رقمی و کد ۱۲۳۴ را وارد کنید.');let x=db.users.find(y=>y.ph==ph&&y.role==role);if(!x){x={id:Date.now(),ph,role,st:'new',info:[],docs:[],mine:[]};db.users.push(x)}db.me=x.id;tab='dash';save();location.hash='panel';return draw()}
+if(a=='out'){db.me=0;tab='dash';location.hash='home'}
+if(a=='buy'){if(!u){location.hash='login';return say('اول وارد شوید.')}if(u.role!='student')return say('خرید با حساب دانشجو است.');if(u.st=='new'||u.st=='no'){location.hash='panel';return say('اول ثبت‌نام خود را تکمیل کنید.')}pick=i}
+if(a=='pay'){u.mine.push(i);pick=0;say('ثبت‌نام انجام شد.')}
+if(a=='send'){const info=F[u.role].map((_,k)=>$('#f'+k).value.trim()),docs=DOCS[u.role].map((_,k)=>$('#d'+k).files[0]?.name||u.docs[k]||'');if(info.some(x=>!x)||docs.slice(0,-1).some(x=>!x))return say('همهٔ مشخصات و مدارک، به‌جز «سایر»، لازم است.');Object.assign(u,{info,docs,st:u.role=='student'?'ok':'wait'});tab='dash';say(u.role=='student'?'ثبت‌نام شما کامل شد.':'پرونده برای مدیر ارسال شد.')}
+if(a=='course'){const t=$('#ct').value.trim(),h=+en($('#ch').value),p=+en($('#cp').value);if(!t||!(h>0)||!(p>0))return say('عنوان، ساعت و قیمت را درست وارد کنید.');db.courses.push({id:Date.now(),owner:u.id,by:u.info[0],t,h,p,cat:$('#cc').value,m:$('#cm').value,sub:esc($('#cs').value.trim()),img:coverImg,ok:0});coverImg='';say('دوره برای تأیید ارسال شد.')}
+if(a=='okU'||a=='noU')db.users.find(x=>x.id==i).st=a=='okU'?'ok':'no';
+if(a=='okC'){const s=en($('#s'+i).value),c=db.courses.find(x=>x.id==i);if(s===''||!(+s>=0&&+s<=100))return say('درصد را بین ۰ تا ۱۰۰ وارد کنید.');c.share=+s;c.ok=1}
+save();draw()});
+draw();
+</script>
+</body>
+</html>
